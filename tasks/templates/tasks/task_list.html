@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen py-8">
+    <div class="max-w-4xl mx-auto px-4">
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-6">To-Do Tracker</h1>
+            <a href="{% url 'task_add' %}" class="inline-block bg-green-500 hover:bg-green-600 text-white font-semibold px-6 py-2 rounded-lg mb-6 transition duration-200">+ New Task</a>
+            
+            {% if tasks %}
+                <ul class="space-y-4">
+                    {% for task in tasks %}
+                    <li class="bg-gray-50 rounded-lg p-4 flex justify-between items-center {% if task.completed %}opacity-60{% endif %}">
+                        <div class="flex-1">
+                            <h3 class="text-lg font-semibold text-gray-800 {% if task.completed %}line-through{% endif %}">{{ task.title }}</h3>
+                            <p class="text-sm text-gray-600 mt-1">Due: {{ task.due_date|date:"F d, Y" }}</p>
+                            <span class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-bold {% if task.completed %}bg-green-500 text-white{% else %}bg-orange-500 text-white{% endif %}">
+                                {% if task.completed %}Done{% else %}Pending{% endif %}
+                            </span>
+                        </div>
+                        <div class="flex gap-2 ml-4">
+                            <a href="{% url 'task_edit' task.pk %}" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded text-sm font-medium transition duration-200">Edit</a>
+                            <a href="{% url 'task_delete' task.pk %}" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded text-sm font-medium transition duration-200">Delete</a>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="text-center py-12">
+                    <p class="text-gray-500 text-lg">No tasks yet. Add your first task to get started!</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
